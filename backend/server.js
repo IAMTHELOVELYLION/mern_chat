@@ -10,7 +10,7 @@ import userRoutes from "./routes/user.routes.js";
 import connectToMongoDB from "./db/connectToMongoDB.js";
 import { app, server } from "./socket/socket.js";
 
-dotenv.config();
+dotenv.config({ path: "./.env" });
 
 const __dirname = path.resolve();
 // PORT should be assigned after calling dotenv.config() because we need to access the env variables. Didn't realize while recording the video. Sorry for the confusion.
@@ -31,5 +31,7 @@ app.get("*", (req, res) => {
 
 server.listen(PORT, () => {
 	connectToMongoDB();
+	console.log("MONGO_DB_URI:", process.env.MONGO_DB_URI);
+
 	console.log(`Server Running on port ${PORT}`);
 });
